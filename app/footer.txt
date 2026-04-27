@@ -1,0 +1,1484 @@
+      
+        <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-12">
+          <div className="max-w-lg w-full">
+            {/* Success Icon */}
+            <div className="text-center mb-8">
+              <div className="inline-flex items-center justify-center w-20 h-20 bg-emerald-100 rounded-full mb-6">
+                <Check className="w-10 h-10 text-emerald-600" strokeWidth={2} />
+              </div>
+
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                Catering Order Confirmed!
+              </h1>
+              <p className="text-gray-500">
+                Thank you for choosing Gulshan Catering
+              </p>
+            </div>
+
+            {/* Order Card */}
+            <div className="bg-white rounded-xl border border-gray-200 p-6 mb-6">
+              {/* Order Number */}
+              <div className="text-center mb-6 pb-6 border-b border-gray-100">
+                <p className="text-xs text-gray-400 uppercase tracking-wider mb-2">
+                  Order Number
+                </p>
+                <p className="text-xl font-bold text-gray-900 font-mono">
+                  {confirmedOrderNumber || `CAT-${Date.now()}`}
+                </p>
+              </div>
+
+              {/* Event Details */}
+              <div className="grid grid-cols-2 gap-4 mb-6">
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Calendar className="w-4 h-4 text-gray-400" />
+                    <p className="text-xs text-gray-500">Event Date</p>
+                  </div>
+                  <p className="font-semibold text-gray-900">
+                    {new Date(orderData.eventDate).toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric'
+                    })}
+                  </p>
+                </div>
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Clock className="w-4 h-4 text-gray-400" />
+                    <p className="text-xs text-gray-500">Event Time</p>
+                  </div>
+                  <p className="font-semibold text-gray-900">
+                    {orderData.eventTime}
+                  </p>
+                </div>
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Users className="w-4 h-4 text-gray-400" />
+                    <p className="text-xs text-gray-500">Guests</p>
+                  </div>
+                  <p className="font-semibold text-gray-900">
+                    {orderData.guestCount} people
+                  </p>
+                </div>
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-1">
+                    <MapPin className="w-4 h-4 text-gray-400" />
+                    <p className="text-xs text-gray-500">Service</p>
+                  </div>
+                  <p className="font-semibold text-gray-900 capitalize">
+                    {orderData.serviceType}
+                  </p>
+                </div>
+              </div>
+
+              {/* Payment Summary */}
+              <div className="border-t border-gray-100 pt-4">
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between text-gray-600">
+                    <span>Subtotal</span>
+                    <span>${subtotal.toFixed(2)}</span>
+                  </div>
+                  <div className="flex justify-between text-gray-600">
+                    <span>Tax (8%)</span>
+                    <span>${tax.toFixed(2)}</span>
+                  </div>
+                  <div className="flex justify-between font-semibold text-gray-900 pt-2 border-t border-gray-100">
+                    <span>Total</span>
+                    <span>${total.toFixed(2)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Payment Status Cards */}
+            <div className="grid grid-cols-2 gap-4 mb-6">
+              <div className="bg-emerald-50 rounded-lg px-4 py-3">
+                <div className="flex items-center gap-2 mb-1">
+                  <Check className="w-4 h-4 text-emerald-600" />
+                  <p className="text-xs text-emerald-700 font-medium">Advance Paid</p>
+                </div>
+                <p className="text-lg font-bold text-emerald-700">${advancePayment.toFixed(2)}</p>
+              </div>
+              <div className="bg-amber-50 rounded-lg px-4 py-3">
+                <div className="flex items-center gap-2 mb-1">
+                  <Clock className="w-4 h-4 text-amber-600" />
+                  <p className="text-xs text-amber-700 font-medium">Balance Due</p>
+                </div>
+                <p className="text-lg font-bold text-amber-700">${balanceDue.toFixed(2)}</p>
+              </div>
+            </div>
+
+            {/* Info Notice */}
+            <div className="bg-blue-50 rounded-lg px-4 py-3 mb-6">
+              <p className="text-sm text-blue-700">
+                <span className="font-medium">Note:</span> Balance of ${balanceDue.toFixed(2)} is due on the event day.
+              </p>
+            </div>
+
+            {/* Track Order Button */}
+            {confirmedOrderNumber && (
+              <button
+                onClick={() => window.location.href = `/track-order?orderNumber=${confirmedOrderNumber}`}
+                className="w-full flex items-center justify-center gap-2 bg-emerald-600 text-white px-4 py-3 rounded-lg font-medium hover:bg-emerald-700 transition-colors mb-3"
+              >
+                <MapPin className="w-4 h-4" />
+                Track Your Order
+              </button>
+            )}
+
+            {/* Action Buttons */}
+            <div className="grid grid-cols-2 gap-3 mb-6">
+              <button
+                onClick={() => window.location.href = '/'}
+                className="flex items-center justify-center gap-2 bg-white border border-gray-200 text-gray-700 px-4 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors"
+              >
+                Back to Home
+              </button>
+              <button
+                onClick={() => window.location.href = '/catering'}
+                className="flex items-center justify-center gap-2 bg-white border border-gray-200 text-gray-700 px-4 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors"
+              >
+                New Order
+              </button>
+            </div>
+
+            {/* Email Confirmation */}
+            {orderData.contactInfo?.email && (
+              <p className="text-center text-sm text-gray-400">
+                Confirmation sent to{' '}
+                <span className="text-gray-600">{orderData.contactInfo.email}</span>
+              </p>
+            )}
+          </div>
+        </div>
+
+====Return 
+   <div className="min-h-screen bg-gray-50 py-12">
+        {/* Clean Header */}
+        <div className="max-w-7xl mx-auto px-4 mb-8">
+          <div className="text-center">
+            <h1 className="text-black font-extrabold leading-tight text-4xl md:text-5xl uppercase font-barlow mb-3">
+              Gulshan <span className="text-orange-600">Catering</span>
+            </h1>
+            <p className="text-gray-600 text-base md:text-lg max-w-2xl mx-auto">
+              Perfect for weddings, corporate events, and special occasions
+            </p>
+          </div>
+        </div>
+
+        {/* Clean Progress Steps */}
+        <div className="max-w-7xl mx-auto px-4 py-6">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between mb-8 bg-white rounded-xl p-5 md:p-6 border border-gray-200">
+            {[1, 2, 3].map((step) => (
+              <div
+                key={step}
+                className="flex items-start md:items-center w-full md:w-auto space-y-5 lg:space-y-0"
+              >
+                <div
+                  className={`w-12 h-12 md:w-14 md:h-14 rounded-lg flex items-center justify-center font-bold text-lg md:text-xl transition-all duration-300 ${currentStep > step
+                    ? "bg-green-600 text-white"
+                    : currentStep === step
+                      ? "bg-orange-600 text-white"
+                      : "bg-gray-100 text-gray-400"
+                    }`}
+                >
+                  {currentStep > step ? (
+                    <Check className="w-6 h-6 md:w-7 md:h-7" />
+                  ) : (
+                    step
+                  )}
+                </div>
+
+                <div className="ml-3 md:ml-4 flex-1">
+                  <p
+                    className={`font-bold text-sm md:text-base ${currentStep >= step ? "text-gray-900" : "text-gray-500"
+                      }`}
+                  >
+                    {step === 1
+                      ? "Catering Menu"
+                      : step === 2
+                        ? "Event Details"
+                        : "Payment & Review"}
+                  </p>
+                  <p
+                    className={`text-xs md:text-sm ${currentStep >= step ? "text-gray-600" : "text-gray-400"
+                      }`}
+                  >
+                    {step === 1
+                      ? "Choose your favorites"
+                      : step === 2
+                        ? "Tell us about your event"
+                        : "Confirm & celebrate"}
+                  </p>
+                </div>
+
+                {step < 3 && (
+                  <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-gray-400 mx-4 md:mx-8 hidden lg:block" />
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Step 1: Clean Menu Selection */}
+          {currentStep === 1 && (
+            <div className="grid lg:grid-cols-1 gap-6">
+              <div>
+                <div className="bg-white rounded-2xl px-4 py-6 md:p-8 border border-gray-200">
+                  <div className="mb-8">
+                    <h2 className="font-bold leading-tight text-3xl md:text-4xl uppercase font-barlow text-gray-900 mb-2">
+                      Select Your <span className="text-orange-600">Catering Menu</span>
+                    </h2>
+                    <p className="text-gray-600 text-sm md:text-base">Choose from our delicious selection of appetizers, mains, and desserts</p>
+                  </div>
+
+                  {menuLoading ? (
+                    <div className="flex items-center justify-center py-16">
+                      <div className="text-center">
+                        <Loader2 className="w-12 h-12 animate-spin text-orange-500 mx-auto mb-4" />
+                        <p className="text-gray-600">Loading menu items...</p>
+                      </div>
+                    </div>
+                  ) : menuError ? (
+                    <div className="flex items-center justify-center py-16">
+                      <div className="text-center">
+                        <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-4" />
+                        <p className="text-red-600">{menuError}</p>
+                      </div>
+                    </div>
+                  ) : Object.keys(menuCategories).length === 0 ? (
+                    <div className="flex items-center justify-center py-16">
+                      <div className="text-center">
+                        <p className="text-gray-600">No menu items available</p>
+                      </div>
+                    </div>
+                  ) : (
+                    (() => {
+                      const allItems = Object.values(menuCategories).flatMap((cat) => cat.items);
+                      return (
+                        <>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            {allItems.map((item) => (
+                              <div
+                                key={item.id}
+                                className="bg-white rounded-2xl overflow-hidden border border-gray-200 hover:border-orange-300 shadow-sm hover:shadow-md transition-all duration-200"
+                              >
+                                <div className="relative w-full h-48 sm:h-56 bg-white">
+                                  {item.image ? (
+                                    <Image
+                                      src={item.image}
+                                      alt={item.name}
+                                      fill
+                                      sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
+                                      className="object-cover"
+                                      unoptimized
+                                    />
+                                  ) : (
+                                    <div className="w-full h-full bg-orange-100 flex items-center justify-center">
+                                      <span className="text-3xl">🍽️</span>
+                                    </div>
+                                  )}
+                                </div>
+                                <div className="p-4 space-y-3">
+                                  <div className="flex items-center justify-between">
+                                    <h4 className="font-bold text-gray-900 text-base sm:text-lg">
+                                      {item.name}
+                                    </h4>
+                                    <p className="text-lg sm:text-xl font-bold text-green-700">
+                                      ${Number(item.price).toFixed(2)}
+                                    </p>
+                                  </div>
+                                  {item.description && (
+                                    <p className="text-gray-600 text-sm line-clamp-2">
+                                      {item.description}
+                                    </p>
+                                  )}
+                                  <button
+                                    onClick={() => {
+                                      updateMenuQuantity(
+                                        item.id,
+                                        (orderData.menuItems[item.id] || 0) + 1,
+                                      );
+                                      const itemCategory = Object.keys(menuCategories).find((key) =>
+                                        menuCategories[key].items.some((mi) => mi.id === item.id),
+                                      );
+                                      addToGlobalCart(item, itemCategory);
+                                    }}
+                                    className="w-full py-3 rounded-lg bg-orange-600 text-white text-sm font-semibold hover:bg-orange-700 transition-colors"
+                                  >
+                                    Add to Cart
+                                  </button>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="mt-6">
+
+                          </div>
+                        </>
+                      );
+                    })()
+                  )}
+                </div>
+              </div>
+
+              {/* Mobile Floating Cart Button */}
+              {getGlobalTotalItems() > 0 && (
+                <div
+                  onClick={() => setSidebarOpen(true)}
+                  className="lg:hidden fixed top-1/2 right-0 transform -translate-y-1/2 bg-orange-500 text-white pb-1 rounded-l-xl shadow-xl border border-r-0 backdrop-blur-2xl border-gray-200 z-40 cursor-pointer"
+                >
+                  <div className="flex flex-col items-center px-2 py-2">
+                    <div className="text-white font-bold text-sm">
+                      {getGlobalTotalItems()} items
+                    </div>
+                    <div className="text-black bg-white px-2 py-1 rounded-xl font-bold text-sm">
+                      {`$${(getGlobalTotalPrice() * 1.08).toFixed(2)}`}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Sidebar removed per design */}
+            </div>
+          )}
+
+          {/* Step 2: Colorful Order Details */}
+          {currentStep === 2 && (
+            <div className="grid lg:grid-cols-3 gap-8">
+              <div className="lg:col-span-2 space-y-8">
+                {/* Event Details */}
+                <div className="bg-white rounded-xl border border-gray-200 p-6">
+                  <div className="flex items-center mb-6">
+                    <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center mr-3">
+                      <Calendar className="w-5 h-5 text-white" />
+                    </div>
+                    <h3 className="text-xl md:text-2xl font-bold text-gray-900">
+                      Event Details
+                    </h3>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 mb-3">
+                        Guest Count
+                      </label>
+                      <input
+                        type="number"
+                        min="25"
+                        value={orderData.guestCount}
+                        onChange={(e) =>
+                          setOrderData((prev) => ({
+                            ...prev,
+                            guestCount: e.target.value,
+                          }))
+                        }
+                        className={`w-full px-4 py-3 border rounded-lg focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all text-base placeholder-gray-500 text-gray-800 ${errors.guestCount
+                          ? "border-red-400 bg-red-50"
+                          : "border-gray-300 bg-white"
+                          }`}
+                        placeholder="Minimum 25 guests"
+                      />
+                      {errors.guestCount && (
+                        <p className="text-red-600 font-medium mt-2 flex items-center">
+                          <AlertCircle className="w-4 h-4 mr-1" />
+                          {errors.guestCount}
+                        </p>
+                      )}
+                    </div>
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 mb-3">
+                        Event Date
+                      </label>
+                      <div className="relative">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const base = orderData.eventDate ? new Date(orderData.eventDate) : new Date(getMinDate());
+                            setCalendarViewDate(new Date(base.getFullYear(), base.getMonth(), 1));
+                            setCalendarOpen((prev) => !prev);
+                          }}
+                          className={`w-full px-4 py-3 border rounded-lg flex items-center justify-between text-left focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all text-base ${errors.eventDate ? 'border-red-400 bg-red-50' : 'border-gray-300 bg-white'}`}
+                        >
+                          <span className={`font-semibold ${orderData.eventDate ? 'text-gray-900' : 'text-gray-500'}`}>
+                            {orderData.eventDate ? new Date(orderData.eventDate).toLocaleDateString() : 'mm/dd/yyyy'}
+                          </span>
+                          <Calendar className="w-5 h-5 text-gray-500" />
+                        </button>
+
+                        {calendarOpen && (
+                          <div className="absolute z-30 mt-2 w-80 bg-white rounded-xl shadow-xl border border-gray-200 p-3">
+                            {(() => {
+                              const minDateObj = new Date(getMinDate());
+                              const view = calendarViewDate || minDateObj;
+                              const start = new Date(view.getFullYear(), view.getMonth(), 1);
+                              const end = new Date(view.getFullYear(), view.getMonth() + 1, 0);
+                              const startWeekday = start.getDay();
+                              const days = end.getDate();
+                              const weeks = [];
+                              let dayCounter = 1;
+                              for (let r = 0; r < 6; r++) {
+                                const row = [];
+                                for (let c = 0; c < 7; c++) {
+                                  const index = r * 7 + c;
+                                  if (index < startWeekday || dayCounter > days) {
+                                    row.push(null);
+                                  } else {
+                                    row.push(dayCounter++);
+                                  }
+                                }
+                                weeks.push(row);
+                              }
+                              const monthName = start.toLocaleString('default', { month: 'long' });
+                              return (
+                                <div>
+                                  <div className="flex items-center justify-between mb-2">
+                                    <button
+                                      type="button"
+                                      className="p-2 rounded-md hover:bg-gray-100"
+                                      onClick={() => setCalendarViewDate(new Date(view.getFullYear(), view.getMonth() - 1, 1))}
+                                    >
+                                      ↑
+                                    </button>
+                                    <div className="font-semibold text-gray-900">
+                                      {monthName} {view.getFullYear()}
+                                    </div>
+                                    <button
+                                      type="button"
+                                      className="p-2 rounded-md hover:bg-gray-100"
+                                      onClick={() => setCalendarViewDate(new Date(view.getFullYear(), view.getMonth() + 1, 1))}
+                                    >
+                                      ↓
+                                    </button>
+                                  </div>
+                                  <div className="grid grid-cols-7 text-xs font-semibold text-gray-500 mb-1">
+                                    {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => (<div key={d} className="text-center py-1">{d}</div>))}
+                                  </div>
+                                  <div className="grid grid-cols-7 gap-1">
+                                    {weeks.flat().map((d, i) => {
+                                      if (!d) return <div key={i} className="h-9" />;
+                                      const dateObj = new Date(view.getFullYear(), view.getMonth(), d);
+                                      const disabled = dateObj < minDateObj;
+                                      const selected = orderData.eventDate && formatYMD(dateObj) === orderData.eventDate;
+                                      return (
+                                        <button
+                                          key={i}
+                                          type="button"
+                                          disabled={disabled}
+                                          onClick={() => {
+                                            const ymd = formatYMD(dateObj);
+                                            setOrderData(prev => ({ ...prev, eventDate: ymd }));
+                                            setErrors(prev => ({ ...prev, eventDate: undefined }));
+                                            setCalendarOpen(false);
+                                          }}
+                                          className={`h-9 rounded-md text-sm ${disabled ? 'text-gray-300 cursor-not-allowed' : 'hover:bg-orange-100'} ${selected ? 'bg-orange-500 text-white hover:bg-orange-500' : 'text-gray-900'}`}
+                                        >
+                                          {d}
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+                                  <div className="flex items-center justify-between mt-2 text-xs text-gray-600">
+                                    <button type="button" onClick={() => setOrderData(prev => ({ ...prev, eventDate: '' }))} className="hover:text-orange-600">Clear</button>
+                                    <button type="button" onClick={() => setCalendarOpen(false)} className="hover:text-orange-600">Today</button>
+                                  </div>
+                                </div>
+                              );
+                            })()}
+                          </div>
+                        )}
+                      </div>
+                      {errors.eventDate && (
+                        <p className="text-red-600 font-medium mt-2 flex items-center">
+                          <AlertCircle className="w-4 h-4 mr-1" />
+                          {errors.eventDate}
+                        </p>
+                      )}
+                    </div>
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 mb-3">
+                        Event Time
+                      </label>
+                      <input
+                        type="time"
+                        value={orderData.eventTime}
+                        onChange={(e) =>
+                          setOrderData((prev) => ({
+                            ...prev,
+                            eventTime: e.target.value,
+                          }))
+                        }
+                        className={`w-full px-4 py-3 border rounded-lg focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all text-base placeholder-gray-500 text-gray-800 ${errors.eventTime
+                          ? "border-red-400 bg-red-50"
+                          : "border-gray-300 bg-white"
+                          }`}
+                      />
+                      {errors.eventTime && (
+                        <p className="text-red-600 font-medium mt-2 flex items-center">
+                          <AlertCircle className="w-4 h-4 mr-1" />
+                          {errors.eventTime}
+                        </p>
+                      )}
+                    </div>
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 mb-3">
+                        Service Type
+                      </label>
+                      <select
+                        value={orderData.serviceType}
+                        onChange={(e) =>
+                          setOrderData((prev) => ({
+                            ...prev,
+                            serviceType: e.target.value,
+                          }))
+                        }
+                        className="w-full px-4 py-3 border bg-white rounded-lg focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all text-base placeholder-gray-500 text-gray-800"
+                      >
+                        <option value="delivery">Delivery Service</option>
+                        <option value="pickup">Pickup</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Contact Information */}
+                <div className="bg-white rounded-xl border border-gray-200 p-6">
+                  <div className="flex items-center mb-6">
+                    <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center mr-3">
+                      <Users className="w-5 h-5 text-white" />
+                    </div>
+                    <h3 className="text-xl md:text-2xl font-bold text-gray-900">Contact Information</h3>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    {/* Full Name */}
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 mb-3">
+                        Full Name
+                      </label>
+                      <input
+                        type="text"
+                        value={orderData.contactInfo.name}
+                        onChange={(e) =>
+                          setOrderData((prev) => ({
+                            ...prev,
+                            contactInfo: {
+                              ...prev.contactInfo,
+                              name: e.target.value,
+                            },
+                          }))
+                        }
+                        className={`w-full px-4 py-3 border rounded-lg focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all text-base placeholder-gray-500 text-gray-800 ${errors.contactName
+                          ? "border-red-400 bg-red-50"
+                          : "border-gray-300 bg-white"
+                          }`}
+                        placeholder="Your full name"
+                      />
+                      {errors.contactName && (
+                        <p className="text-red-600 font-medium mt-2 flex items-center">
+                          <AlertCircle className="w-4 h-4 mr-1" />
+                          {errors.contactName}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Company */}
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 mb-3">
+                        Company
+                      </label>
+                      <input
+                        type="text"
+                        value={orderData.contactInfo.company}
+                        onChange={(e) =>
+                          setOrderData((prev) => ({
+                            ...prev,
+                            contactInfo: {
+                              ...prev.contactInfo,
+                              company: e.target.value,
+                            },
+                          }))
+                        }
+                        className="w-full px-4 py-3 border bg-white rounded-lg focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all text-base placeholder-gray-500 text-gray-800"
+                        placeholder="Company name (optional)"
+                      />
+                    </div>
+
+                    {/* Email */}
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 mb-3">
+                        Email
+                      </label>
+                      <input
+                        type="email"
+                        value={orderData.contactInfo.email}
+                        onChange={(e) =>
+                          setOrderData((prev) => ({
+                            ...prev,
+                            contactInfo: {
+                              ...prev.contactInfo,
+                              email: e.target.value,
+                            },
+                          }))
+                        }
+                        className={`w-full px-4 py-3 border rounded-lg focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all text-base placeholder-gray-500 text-gray-800 ${errors.contactEmail
+                          ? "border-red-400 bg-red-50"
+                          : "border-gray-300 bg-white"
+                          }`}
+                        placeholder="your.email@example.com"
+                      />
+                      {errors.contactEmail && (
+                        <p className="text-red-600 font-medium mt-2 flex items-center">
+                          <AlertCircle className="w-4 h-4 mr-1" />
+                          {errors.contactEmail}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Phone */}
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 mb-3">
+                        Phone
+                      </label>
+                      <input
+                        type="tel"
+                        value={orderData.contactInfo.phone}
+                        onChange={(e) =>
+                          setOrderData((prev) => ({
+                            ...prev,
+                            contactInfo: {
+                              ...prev.contactInfo,
+                              phone: e.target.value,
+                            },
+                          }))
+                        }
+                        className={`w-full px-4 py-3 border rounded-lg focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all text-base placeholder-gray-500 text-gray-800 ${errors.contactPhone
+                          ? "border-red-400 bg-red-50"
+                          : "border-gray-300 bg-white"
+                          }`}
+                        placeholder="(555) 123-4567"
+                      />
+                      {errors.contactPhone && (
+                        <p className="text-red-600 font-medium mt-2 flex items-center">
+                          <AlertCircle className="w-4 h-4 mr-1" />
+                          {errors.contactPhone}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Delivery Address */}
+                {orderData.serviceType === "delivery" && (
+                  <div className="bg-white rounded-xl border border-gray-200 p-6">
+                    <div className="flex items-center mb-6">
+                      <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center mr-3">
+                        <MapPin className="w-5 h-5 text-white" />
+                      </div>
+                      <h3 className="text-xl md:text-2xl font-bold text-gray-900">Delivery Address</h3>
+                    </div>
+                    <div className="space-y-6">
+                      <div>
+                        <label className="block text-sm font-bold text-gray-700 mb-3">
+                          Street Address
+                        </label>
+                        <input
+                          type="text"
+                          value={orderData.address.street}
+                          onChange={(e) =>
+                            setOrderData((prev) => ({
+                              ...prev,
+                              address: {
+                                ...prev.address,
+                                street: e.target.value,
+                              },
+                            }))
+                          }
+                          className={`w-full px-4 py-3 border rounded-lg focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all text-base ${errors.addressStreet
+                            ? "border-red-400 bg-red-50"
+                            : "border-gray-300 bg-white"
+                            } placeholder:text-gray-500 text-gray-700`}
+                          placeholder="123 Main Street"
+                        />
+                        {errors.addressStreet && (
+                          <p className="text-red-600 font-medium mt-2 flex items-center">
+                            <AlertCircle className="w-4 h-4 mr-1" />
+                            {errors.addressStreet}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="grid md:grid-cols-3 gap-6">
+                        <div>
+                          <label className="block text-sm font-bold text-gray-700 mb-3">
+                            City
+                          </label>
+                          <input
+                            type="text"
+                            value={orderData.address.city}
+                            onChange={(e) =>
+                              setOrderData((prev) => ({
+                                ...prev,
+                                address: {
+                                  ...prev.address,
+                                  city: e.target.value,
+                                },
+                              }))
+                            }
+                            className={`w-full px-4 py-3 border rounded-lg focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all text-base ${errors.addressCity
+                              ? "border-red-400 bg-red-50"
+                              : "border-gray-300 bg-white"
+                              } placeholder:text-gray-500 text-gray-700`}
+                            placeholder="Your City"
+                          />
+                          {errors.addressCity && (
+                            <p className="text-red-600 font-medium mt-2 flex items-center">
+                              <AlertCircle className="w-4 h-4 mr-1" />
+                              {errors.addressCity}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-bold text-gray-700 mb-3">
+                            State
+                          </label>
+                          <input
+                            type="text"
+                            value={orderData.address.state}
+                            onChange={(e) =>
+                              setOrderData((prev) => ({
+                                ...prev,
+                                address: {
+                                  ...prev.address,
+                                  state: e.target.value,
+                                },
+                              }))
+                            }
+                            className="w-full px-4 py-3 border bg-white rounded-lg focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all text-base placeholder:text-gray-500 text-gray-700"
+                            placeholder="State"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-bold text-gray-700 mb-3">
+                            ZIP Code
+                          </label>
+                          <input
+                            type="text"
+                            value={orderData.address.zip}
+                            onChange={(e) =>
+                              setOrderData((prev) => ({
+                                ...prev,
+                                address: {
+                                  ...prev.address,
+                                  zip: e.target.value,
+                                },
+                              }))
+                            }
+                            className="w-full px-4 py-3 border bg-white rounded-lg focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all text-base placeholder:text-gray-500 text-gray-700"
+                            placeholder="12345"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Special Requests */}
+                <div className="bg-white rounded-xl border border-gray-200 p-6">
+                  <div className="flex items-center mb-6">
+                    <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center mr-3">
+                      <Sparkles className="w-5 h-5 text-white" />
+                    </div>
+                    <h3 className="text-xl md:text-2xl font-bold text-gray-900">Special Requests</h3>
+                  </div>
+                  <textarea
+                    value={orderData.specialRequests}
+                    onChange={(e) =>
+                      setOrderData((prev) => ({
+                        ...prev,
+                        specialRequests: e.target.value,
+                      }))
+                    }
+                    rows={4}
+                    className="w-full px-4 py-3 border bg-white rounded-lg focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all text-base placeholder:text-gray-500 text-gray-700"
+                    placeholder="Any dietary restrictions, setup requirements, or special magic you'd like us to add..."
+                  />
+                </div>
+              </div>
+
+              {/* Colorful Summary Sidebar */}
+              <div className="lg:col-span-1">
+                <div className="bg-white rounded-xl p-6 sticky top-6 border border-gray-200">
+                  <div className="flex items-center mb-6">
+                    <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center mr-3">
+                      <Star className="w-5 h-5 text-white fill-current" />
+                    </div>
+                    <h3 className="text-xl md:text-2xl font-bold text-gray-900">Event Summary</h3>
+                  </div>
+
+                  <div className="space-y-4 text-lg">
+                    <div className="bg-white rounded-2xl p-4 shadow-sm border border-indigo-100">
+                      <div className="flex justify-between items-center">
+                        <div className="text-gray-600 font-medium flex items-center justify-center gap-2">
+                          <UsersRound />
+                          <span>Guests:</span>
+                        </div>
+                        <span className="font-bold text-indigo-600 text-xl">
+                          {orderData.guestCount || "—"}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="bg-white rounded-2xl p-4 shadow-sm border border-indigo-100">
+                      <div className="flex justify-between items-center">
+                        <div className="text-gray-600 font-medium flex items-center justify-center gap-2">
+                          <Calendar />
+                          <span>Date:</span>
+                        </div>
+                        <span className="font-bold text-purple-600">
+                          {orderData.eventDate
+                            ? new Date(orderData.eventDate).toLocaleDateString()
+                            : "—"}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="bg-white rounded-2xl p-4 shadow-sm border border-indigo-100">
+                      <div className="flex justify-between items-center">
+                        <div className="text-gray-600 font-medium flex items-center justify-center gap-2">
+                          <Clock />
+                          <span>Time:</span>
+                        </div>
+                        <span className="font-bold text-pink-600">
+                          {orderData.eventTime || "—"}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="bg-white rounded-2xl p-4 shadow-sm border border-indigo-100">
+                      <div className="flex justify-between items-center">
+                        <div className="text-gray-600 font-medium flex items-center justify-center gap-2">
+                          <HandPlatter />
+                          <span>Service:</span>
+                        </div>
+                        <span className="font-bold text-green-600 capitalize">
+                          {orderData.serviceType}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gray-50 rounded-lg p-4 mt-6 border border-gray-200">
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-gray-700 font-medium">
+                          Subtotal:
+                        </span>
+                        <span className="font-bold text-gray-900">
+                          ${subtotal.toFixed(2)}
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700 font-medium">Tax:</span>
+                        <span className="font-bold text-gray-900">
+                          ${tax.toFixed(2)}
+                        </span>
+                      </div>
+                      <div className="flex justify-between text-xl font-bold border-t border-gray-200 pt-3">
+                        <span className="text-gray-900">Total:</span>
+                        <span className="text-orange-600">
+                          ${total.toFixed(2)}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-orange-50 rounded-lg p-4 mt-4 border border-orange-200">
+                    <div className="flex items-center mb-3">
+                      <Clock className="w-6 h-6 text-yellow-600 mr-3" />
+                      <span className="font-bold text-yellow-900">
+                        ⏰ 5-Day Notice Required
+                      </span>
+                    </div>
+                    <p className="text-yellow-800 font-medium">
+                      All magical catering experiences must be ordered at least
+                      5 days in advance! ✨
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Spectacular Review & Payment */}
+          {currentStep === 3 && (
+            <div className="grid lg:grid-cols-3 gap-8">
+              <div className="lg:col-span-2 space-y-8">
+                {/* Order Review */}
+                <div className="bg-white rounded-xl border border-gray-200 p-6">
+                  <div className="flex items-center mb-6">
+                    <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center mr-3">
+                      <Check className="w-5 h-5 text-white" />
+                    </div>
+                    <h3 className="text-2xl md:text-3xl font-bold text-gray-900">
+                      Order Review
+                    </h3>
+                  </div>
+
+                  {/* Selected Items */}
+                  <div className="mb-8">
+                    <h4 className="font-bold text-xl text-gray-800 mb-4 flex items-center">
+                      Your Selected Menu Items
+                    </h4>
+                    <div className="space-y-3">
+                      {Object.entries(orderData.menuItems).map(
+                        ([itemId, quantity]) => {
+                          if (quantity > 0) {
+                            const item = findMenuItem(itemId);
+                            if (item) {
+                              return (
+                                <div
+                                  key={itemId}
+                                  className="flex justify-between items-center py-4 px-4 bg-white rounded-xl shadow-sm border border-gray-200"
+                                >
+                                  <div className="flex items-center">
+                                    <span className="text-2xl">
+                                      {item.emoji}
+                                    </span>
+                                    <div>
+                                      <span className="font-bold text-gray-900 text-md md:text-lg">
+                                        {item.name}
+                                      </span>
+                                      <span className="text-orange-600 font-bold ml-3 bg-orange-100 px-3 py-1 rounded-full text-sm">
+                                        x{quantity}
+                                      </span>
+                                    </div>
+                                  </div>
+                                  <span className="font-bold text-orange-600 text-md md:text-xl">
+                                    ${(item.price * quantity).toFixed(2)}
+                                  </span>
+                                </div>
+                              );
+                            }
+                          }
+                          return null;
+                        },
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Event Details Review */}
+                  <div className="border-t border-gray-200 pt-6">
+                    <h4 className="font-bold text-xl text-gray-800 mb-4 flex items-center">
+                      <Calendar className="w-5 h-5 text-orange-600 mr-2" />
+                      Event Details
+                    </h4>
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="bg-white rounded-xl p-4 border border-gray-200">
+                        <div className="text-purple-700 font-semibold flex items-start justify-start gap-2 mb-2">
+                          <UsersRound />
+                          <span>Guest Count:</span>
+                        </div>
+                        <p className="text-purple-900 font-bold text-xl">
+                          {orderData.guestCount} guests
+                        </p>
+                      </div>
+                      <div className="bg-white rounded-xl p-4 border border-gray-200">
+                        <div className="text-blue-700 font-semibold flex items-start justify-start gap-2 mb-2">
+                          <Calendar />
+                          <span>Date & Time:</span>
+                        </div>
+                        <p className="text-blue-900 font-bold">
+                          {new Date(orderData.eventDate).toLocaleDateString()}{" "}
+                          at {orderData.eventTime}
+                        </p>
+                      </div>
+                      <div className="bg-white rounded-xl p-4 border border-gray-200">
+                        <div className="text-green-700 font-semibold flex items-start justify-start gap-2 mb-2">
+                          <HandPlatter />
+                          <span>Service Type:</span>
+                        </div>
+                        <p className="text-green-900 font-bold capitalize">
+                          {orderData.serviceType}
+                        </p>
+                      </div>
+                      <div className="bg-white rounded-xl p-4 border border-gray-200">
+                        <div className="text-yellow-700 font-semibold flex items-start justify-start gap-2 mb-2">
+                          <UsersRound />
+                          <span>Contact:</span>
+                        </div>
+                        <p className="text-yellow-900 font-bold">
+                          {orderData.contactInfo.name}
+                        </p>
+                      </div>
+                    </div>
+
+                    {orderData.serviceType === "delivery" && (
+                      <div className="mt-4 bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <span className="text-green-700 font-semibold">
+                          🗺️ Delivery Address:
+                        </span>
+                        <div className="text-green-900 font-bold mt-1">
+                          {orderData.address.street}
+                          <br />
+                          {orderData.address.city}, {orderData.address.state}{" "}
+                          {orderData.address.zip}
+                        </div>
+                      </div>
+                    )}
+
+                    {orderData.specialRequests && (
+                      <div className="mt-4 bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <span className="text-yellow-700 font-semibold">
+                          ✨ Special Requests:
+                        </span>
+                        <div className="text-yellow-900 font-medium italic mt-1">
+                          {orderData.specialRequests}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Payment Method */}
+                <div className="bg-gradient-to-br from-white via-orange-50 to-red-50 rounded-3xl shadow-xl p-5 border-2 border-white/50">
+                  <div className="flex items-center mb-6">
+                    <div className="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-2xl flex items-center justify-center mr-4">
+                      <CreditCard className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl md:text-2xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+                      Payment Method
+                    </h3>
+                  </div>
+                  <div className="space-y-4">
+                    {[
+                      {
+                        value: "card",
+                        label: "Card",
+                        disabled: false,
+                      },
+                      {
+                        value: "check",
+                        label: "🏦 Company Check",
+                        disabled: true,
+                      },
+                      {
+                        value: "invoice",
+                        label: "📄 Net 30 Invoice",
+                        disabled: true,
+                      },
+                    ].map((option) => (
+                      <label
+                        key={option.value}
+                        className={`flex items-center p-5 rounded-xl border-2 transition-all ${option.disabled
+                          ? "cursor-not-allowed opacity-50 bg-gray-100 border-gray-200"
+                          : orderData.paymentMethod === option.value
+                            ? "bg-orange-50 border-orange-500 cursor-pointer"
+                            : "bg-white border-gray-200 hover:border-gray-300 cursor-pointer"
+                          }`}
+                      >
+                        <input
+                          type="radio"
+                          name="payment"
+                          value={option.value}
+                          checked={orderData.paymentMethod === option.value}
+                          disabled={option.disabled}
+                          onChange={(e) =>
+                            setOrderData((prev) => ({
+                              ...prev,
+                              paymentMethod: e.target.value,
+                            }))
+                          }
+                          className="mr-4 w-5 h-5 text-orange-600 focus:ring-orange-500"
+                        />
+                        <span
+                          className={`font-semibold text-base ${orderData.paymentMethod === option.value
+                            ? "text-orange-900"
+                            : "text-gray-900"
+                            }`}
+                        >
+                          {option.label}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+
+                  {orderData.paymentMethod === "card" && (
+                    <div className="mt-6 space-y-4">
+                      {/* Card Input Section */}
+                      <div className="p-6 bg-white rounded-xl border border-gray-200 shadow-sm">
+                        <div className="flex items-center mb-6">
+                          <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center mr-3">
+                            <CreditCard className="w-5 h-5 text-white" />
+                          </div>
+                          <h4 className="text-lg font-bold text-gray-900">
+                            Card Information
+                          </h4>
+                        </div>
+
+                        <div className="space-y-5">
+                          {/* Card Number */}
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                              Card Number *
+                            </label>
+                            <div className="relative">
+                              <div className="p-4 border-2 border-gray-300 rounded-lg bg-white focus-within:border-gray-400 transition">
+                                <CardNumberElement
+                                  options={{
+                                    style: {
+                                      base: {
+                                        fontSize: "18px",
+                                        color: "#111827",
+                                        fontWeight: "400",
+                                        fontFamily:
+                                          "system-ui, -apple-system, sans-serif",
+                                        "::placeholder": {
+                                          color: "#D1D5DB",
+                                        },
+                                      },
+                                      invalid: {
+                                        color: "#EF4444",
+                                        iconColor: "#EF4444",
+                                      },
+                                    },
+                                    placeholder: "Card number",
+                                    showIcon: true,
+                                  }}
+                                  onChange={handleCardChange}
+                                />
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Expiry and CVC */}
+                          <div className="grid grid-cols-2 gap-4">
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 mb-2">
+                                Expiry Date *
+                              </label>
+                              <div className="p-4 border-2 border-gray-300 rounded-lg bg-white focus-within:border-gray-400 transition">
+                                <CardExpiryElement
+                                  options={{
+                                    style: {
+                                      base: {
+                                        fontSize: "18px",
+                                        color: "#111827",
+                                        fontWeight: "400",
+                                        fontFamily:
+                                          "system-ui, -apple-system, sans-serif",
+                                        "::placeholder": {
+                                          color: "#D1D5DB",
+                                        },
+                                      },
+                                      invalid: {
+                                        color: "#EF4444",
+                                      },
+                                    },
+                                    placeholder: "MM / YY",
+                                  }}
+                                />
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 mb-2">
+                                CVC *
+                              </label>
+                              <div className="p-4 border-2 border-gray-300 rounded-lg bg-white focus-within:border-gray-400 transition">
+                                <CardCvcElement
+                                  options={{
+                                    style: {
+                                      base: {
+                                        fontSize: "18px",
+                                        color: "#111827",
+                                        fontWeight: "400",
+                                        fontFamily:
+                                          "system-ui, -apple-system, sans-serif",
+                                        "::placeholder": {
+                                          color: "#D1D5DB",
+                                        },
+                                      },
+                                      invalid: {
+                                        color: "#EF4444",
+                                      },
+                                    },
+                                    placeholder: "CVC",
+                                  }}
+                                />
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Cardholder Name */}
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                              Cardholder Name *
+                            </label>
+                            <input
+                              type="text"
+                              placeholder="Full name on card"
+                              value={orderData.cardholderName}
+                              onChange={(e) =>
+                                setOrderData((prev) => ({
+                                  ...prev,
+                                  cardholderName: e.target.value,
+                                }))
+                              }
+                              className="w-full p-4 border-2 border-gray-300 rounded-lg focus:border-gray-400 outline-none transition text-gray-900 placeholder:text-gray-400"
+                            />
+                          </div>
+
+                          {/* Country and ZIP */}
+                          <div className="grid grid-cols-2 gap-4">
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 mb-2">
+                                Country or Region *
+                              </label>
+                              <select
+                                value={orderData.billingCountry}
+                                onChange={(e) =>
+                                  setOrderData((prev) => ({
+                                    ...prev,
+                                    billingCountry: e.target.value,
+                                  }))
+                                }
+                                className="w-full p-4 border-2 border-gray-300 rounded-lg focus:border-gray-400 outline-none transition text-gray-900 bg-white appearance-none"
+                                style={{
+                                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E")`,
+                                  backgroundPosition: "right 0.5rem center",
+                                  backgroundRepeat: "no-repeat",
+                                  backgroundSize: "1.5em 1.5em",
+                                  paddingRight: "2.5rem",
+                                }}
+                              >
+                                <option>United States</option>
+                                <option>Canada</option>
+                                <option>United Kingdom</option>
+                                <option>Australia</option>
+                              </select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 mb-2">
+                                ZIP Code *
+                              </label>
+                              <input
+                                type="text"
+                                placeholder="ZIP"
+                                value={orderData.billingZip}
+                                onChange={(e) =>
+                                  setOrderData((prev) => ({
+                                    ...prev,
+                                    billingZip: e.target.value,
+                                  }))
+                                }
+                                className="w-full p-4 border-2 border-gray-300 rounded-lg focus:border-gray-400 outline-none transition text-gray-900 placeholder:text-gray-400"
+                              />
+                            </div>
+                          </div>
+
+                          {/* Error Message */}
+                          {paymentError && (
+                            <div className="flex items-start p-4 bg-red-50 border-2 border-red-200 rounded-lg">
+                              <AlertCircle className="w-5 h-5 text-red-600 mr-3 flex-shrink-0 mt-0.5" />
+                              <p className="text-sm text-red-700 font-normal">
+                                {paymentError}
+                              </p>
+                            </div>
+                          )}
+
+                          {/* Security Notice */}
+                          <div className="flex items-center justify-center p-4 bg-gray-50 rounded-lg border border-gray-200">
+                            <Lock className="w-4 h-4 text-gray-500 mr-2" />
+                            <p className="text-sm text-gray-600 font-normal">
+                              Secure and Encrypted by Stripe
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Payment Info Notice */}
+                      <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div className="flex items-center">
+                          <Sparkles className="w-5 h-5 text-orange-600 mr-2" />
+                          <p className="text-gray-800 font-medium text-sm">
+                            You will be charged ${advancePayment.toFixed(2)}{" "}
+                            (60% advance payment) today. Balance of $
+                            {balanceDue.toFixed(2)} is due on the event day.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Spectacular Payment Summary */}
+              <div className="lg:col-span-1">
+                <div className="bg-gradient-to-br from-white via-pink-50 to-purple-50 rounded-3xl shadow-2xl p-6 sticky top-6 border-2 border-white/50">
+                  <div className="flex items-center mb-6">
+                    <div className="w-10 h-10 bg-gradient-to-r from-pink-500 to-purple-600 rounded-2xl flex items-center justify-center mr-3">
+                      <DollarSign className="w-5 h-5 text-white" />
+                    </div>
+                    <h3 className="text-2xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+                      💰 Payment
+                    </h3>
+                  </div>
+
+                  <div className="space-y-4 mb-6">
+                    <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600 font-medium">
+                          Subtotal:
+                        </span>
+                        <span className="font-bold text-gray-900 text-lg">
+                          ${subtotal.toFixed(2)}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600 font-medium">
+                          Tax (8%):
+                        </span>
+                        <span className="font-bold text-gray-900 text-lg">
+                          ${tax.toFixed(2)}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                      <div className="flex justify-between text-xl font-bold">
+                        <span className="text-gray-900">Total Amount:</span>
+                        <span className="text-orange-600">
+                          ${total.toFixed(2)}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                      <div className="flex justify-between items-center mb-3">
+                        <span className="font-bold text-green-800 text-lg">
+                          💚 Advance Payment (60%):
+                        </span>
+                        <span className="text-3xl font-bold text-green-600">
+                          ${advancePayment.toFixed(2)}
+                        </span>
+                      </div>
+                      <p className="text-green-700 font-medium flex items-center">
+                        <Sparkles className="w-4 h-4 mr-2" />
+                        Due today to secure your amazing event!
+                      </p>
+                    </div>
+
+                    <div className="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                      <div className="flex justify-between items-center mb-3">
+                        <span className="font-bold text-gray-800 text-lg">
+                          ⏳ Balance Due:
+                        </span>
+                        <span className="text-2xl font-bold text-gray-900">
+                          ${balanceDue.toFixed(2)}
+                        </span>
+                      </div>
+                      <p className="text-gray-600 font-medium">
+                        Due on your special event day
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 p-6 bg-gray-50 rounded-lg border border-gray-200">
+                    <h4 className="font-bold text-gray-900 mb-3 flex items-center">
+                      <Star className="w-5 h-5 mr-2 fill-current" />
+                      Payment Terms
+                    </h4>
+                    <ul className="text-gray-700 font-medium space-y-2">
+                      <li className="flex items-center">
+                        <Check className="w-4 h-4 mr-2 text-green-600" />
+                        60% advance payment required
+                      </li>
+                      <li className="flex items-center">
+                        <Check className="w-4 h-4 mr-2 text-green-600" />
+                        Balance due on event day
+                      </li>
+                      <li className="flex items-center">
+                        <Check className="w-4 h-4 mr-2 text-green-600" />
+                        Cancellation policy applies
+                      </li>
+                      <li className="flex items-center">
+                        <Check className="w-4 h-4 mr-2 text-green-600" />
+                        Service fees may apply for delivery
+                      </li>
+                    </ul>
+                  </div>
+
+                  <button
+                    onClick={confirmOrder}
+                    disabled={isSubmitting}
+                    className={`w-full mt-8 bg-orange-600 hover:bg-orange-700 text-white py-4 px-6 rounded-xl font-bold text-lg shadow-lg flex items-center justify-center transition-all ${isSubmitting
+                      ? "opacity-50 cursor-not-allowed"
+                      : "cursor-pointer"
+                      }`}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <div className="w-5 h-5 border-3 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                        Processing Payment...
+                      </>
+                    ) : (
+                      <>Confirm Order & Pay ${advancePayment.toFixed(2)}</>
+                    )}
+                  </button>
+                  <p className="text-sm text-gray-500 mt-4 text-center font-medium">
+                    ✨ By confirming, you agree to our terms of service and
+                    cancellation policy ✨
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Navigation Buttons */}
+          <div className="flex flex-col md:flex-row gap-4 justify-between mt-12">
+            <button
+              onClick={prevStep}
+              disabled={currentStep === 1}
+              className={`px-8 py-4 rounded-xl font-semibold text-base transition-all ${currentStep === 1
+                ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                : "bg-gray-800 text-white hover:bg-gray-900"}
+              `}
+            >
+              ⬅️ Previous Step
+            </button>
+
+            {currentStep < 3 ? (
+              <button
+                onClick={nextStep}
+                className="px-8 py-4 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-semibold text-base transition-all shadow-lg flex items-center"
+              >
+                Next Step
+                <ChevronRight className="w-6 h-6 ml-2" />
+              </button>
+            ) : null}
+          </div>
+          {/* Floating Vegetables */}
+          {/* <div className="fixed inset-0 pointer-events-none overflow-hidden hidden xl:block">
+            {floatingVeggies.map((veggie) => (
+              <div
+                key={veggie.id}
+                className="absolute pointer-events-none opacity-80 hidden sm:block"
+                style={{
+                  left: `${veggie.x}%`,
+                  top: `${veggie.y}%`,
+                  transform: `scale(${veggie.scale})`,
+                  animation: `float ${veggie.animationDuration}s ease-in-out infinite alternate`,
+                }}
+              >
+                <Image
+                  src={veggie.veggie}
+                  alt="vegetable"
+                  height={150}
+                  width={150}
+                  className="max-w-[100px] md:max-w-[200px]"
+                />
+              </div>
+            ))}
+          </div> */}
+        </div>
+      </div>

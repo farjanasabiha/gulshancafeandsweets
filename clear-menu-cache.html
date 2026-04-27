@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Menu Cache</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; }
+        button {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #cc0000;
+        }
+        .success {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            display: none;
+        }
+        .info {
+            background: #2196F3;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        pre {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗑️ Clear Menu Cache</h1>
+        
+        <div class="info">
+            <strong>Why use this?</strong><br>
+            If you're seeing old/static breakfast and lunch data, it might be cached in your browser's localStorage.
+            This tool will clear all cached menu data.
+        </div>
+
+        <button onclick="clearAllCache()">Clear All Cache</button>
+        <button onclick="viewCache()">View Current Cache</button>
+        <button onclick="window.location.href='http://localhost:3000/menu'">Go to Menu Page</button>
+
+        <div id="success" class="success"></div>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        function clearAllCache() {
+            // Clear localStorage
+            const keys = Object.keys(localStorage);
+            let clearedCount = 0;
+
+            keys.forEach(key => {
+                if (key.includes('restaurant') || key.includes('menu')) {
+                    localStorage.removeItem(key);
+                    clearedCount++;
+                }
+            });
+
+            // Clear sessionStorage
+            sessionStorage.clear();
+
+            // Show success message
+            const successDiv = document.getElementById('success');
+            successDiv.style.display = 'block';
+            successDiv.innerHTML = `
+                ✅ Cache Cleared!<br>
+                - Removed ${clearedCount} localStorage items<br>
+                - Cleared sessionStorage<br>
+                - Menu data will be reloaded from API on next visit
+            `;
+
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function viewCache() {
+            const output = document.getElementById('output');
+            const keys = Object.keys(localStorage);
+            let html = '<h3>Current localStorage:</h3>';
+
+            if (keys.length === 0) {
+                html += '<p>No data in localStorage</p>';
+            } else {
+                keys.forEach(key => {
+                    const value = localStorage.getItem(key);
+                    try {
+                        const parsed = JSON.parse(value);
+                        html += `<h4>${key}</h4><pre>${JSON.stringify(parsed, null, 2)}</pre>`;
+                    } catch {
+                        html += `<h4>${key}</h4><pre>${value}</pre>`;
+                    }
+                });
+            }
+
+            output.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

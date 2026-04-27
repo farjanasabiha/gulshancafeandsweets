@@ -1,0 +1,122 @@
+{
+  "orders": [
+    {
+      "id": "MJPAAN0AFUX30V5MI",
+      "orderNumber": "CAT-2025-80698",
+      "orderType": "CATERING",
+      "orderSource": "CATERING",
+      "status": "PENDING",
+      "customer": {
+        "name": "Sint minima id mol",
+        "email": "resycuna@mailinator.com",
+        "phone": "+1 (599) 545-2413",
+        "company": "Ex culpa quas obcaec"
+      },
+      "items": [
+        {
+          "name": "Goat biryani 1 tray",
+          "quantity": 1,
+          "pricePerServing": 170,
+          "category": "Biriyani",
+          "total": 170
+        },
+        {
+          "name": "Kacchi biryani 1 tray",
+          "quantity": 1,
+          "pricePerServing": 200,
+          "category": "Biriyani",
+          "total": 200
+        }
+      ],
+      "eventDetails": {
+        "eventDate": "2026-01-31",
+        "eventTime": "20:00",
+        "eventType": null,
+        "specialRequests": null
+      },
+      "serviceType": "PICKUP",
+      "deliveryAddress": null,
+      "pricing": {
+        "subtotal": 370,
+        "tax": 29.6,
+        "total": 399.6,
+        "advancePayment": 159.84,
+        "balanceDue": 239.76
+      },
+      "payment": {
+        "method": "CARD",
+        "status": "PAID",
+        "stripePaymentIntentId": "pi_3SjCS72Kp3uy0FdP0xDOF9vm",
+        "advancePaid": 159.84000000000003,
+        "balanceDue": 239.76
+      },
+      "createdAt": "2025-12-28T05:23:41.434Z",
+      "updatedAt": "2025-12-28T05:23:41.434Z",
+      "estimatedTime": "Scheduled for 1/31/2026",
+      "metadata": {
+        "source": "website",
+        "userAgent": null,
+        "ipAddress": null
+      }
+    },
+    {
+      "id": "MKTRQ2UXOAX9F1F86",
+      "orderNumber": "CAT-2026-62645",
+      "orderType": "CATERING",
+      "orderSource": "CATERING",
+      "status": "PENDING",
+      "customer": {
+        "name": "Alias dolor Nam ad e",
+        "email": "roxese@mailinator.com",
+        "phone": "+1 (695) 762-9494",
+        "company": "Ab qui autem provide"
+      },
+      "items": [
+        {
+          "name": "Chicken biryani 1 tray",
+          "quantity": 1,
+          "pricePerServing": 130,
+          "category": "Biriyani",
+          "total": 130
+        },
+        {
+          "name": "Goat biryani 1 tray",
+          "quantity": 1,
+          "pricePerServing": 170,
+          "category": "Biriyani",
+          "total": 170
+        }
+      ],
+      "eventDetails": {
+        "eventDate": "2026-01-31",
+        "eventTime": "14:40",
+        "eventType": null,
+        "specialRequests": null
+      },
+      "serviceType": "PICKUP",
+      "deliveryAddress": null,
+      "pricing": {
+        "subtotal": 300,
+        "tax": 24,
+        "total": 324,
+        "advancePayment": 129.6,
+        "balanceDue": 194.4
+      },
+      "payment": {
+        "method": "CARD",
+        "status": "PAID",
+        "stripePaymentIntentId": "pi_3StTGg2Kp3uy0FdP02WIMsGu",
+        "advancePaid": 129.6,
+        "balanceDue": 194.4
+      },
+      "createdAt": "2026-01-25T13:22:22.329Z",
+      "updatedAt": "2026-01-25T13:22:22.329Z",
+      "estimatedTime": "Scheduled for 1/31/2026",
+      "metadata": {
+        "source": "website",
+        "userAgent": null,
+        "ipAddress": null
+      }
+    }
+  ]
+}

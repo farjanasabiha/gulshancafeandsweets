@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #451952;
+  --color-secondary: #ae445a;
+  --color-tertiary: #f39f5a;
+  --color-dark: #1d1a39;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --rt-body-font: "Quicksand", sans-serif;
+  --rt-heading-font: "Quicksand", sans-serif;
+  --rt-menu-font: "Quicksand", sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-quicksand: var(--font-quicksand);
+  --font-barlow-condensed: var(--font-barlow-condensed);
+  /* Tailwind token aliases mapped to Next Font variables */
+  --font-barlow: var(--font-barlow-condensed), sans-serif;
+  --font-bangers: var(--font-bangers), cursive;
+  --font-inter: var(--font-inter), sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #fff;
+  }
+}
+
+body {
+  background: var(--foreground);
+  color: var(--foreground);
+  font-family: var(--rt-body-font);
+}
+
+/* Hide scrollbar for category filter */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #ff9924;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #e68a1f;
+}
+
+/* Safe area for mobile bottom nav on notched devices */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.h-safe-area-inset-bottom {
+  height: env(safe-area-inset-bottom, 0);
+}
+
+.shapeCss {
+  border-radius: 35% 31% 35% 31% / 90% 90% 90% 81%;
+}
+
+
+/* Checkout page: force medium border radius and vertical padding for form fields */
+.checkout-input-rounded input:not([type="checkbox"]):not([type="radio"]),
+.checkout-input-rounded select,
+.checkout-input-rounded textarea {
+  border-radius: 0.375rem !important;
+  /* rounded-md */
+  padding-top: 1rem !important;
+  /* py-4 */
+  padding-bottom: 1rem !important;
+  /* py-4 */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.wave {
+  --size: 30px;
+  /* smaller wave size */
+  --m: 1.5;
+  --p: calc(var(--m) * var(--size));
+  --R: calc(var(--size) * sqrt(var(--m) * var(--m) + 1));
+
+  height: 100px;
+  /* adjust container height if needed */
+  margin: 10px 0;
+  mask:
+    radial-gradient(var(--R) at left 50% var(--d, top) calc(var(--size) + var(--p)), #000 99%, #0000 101%) calc(50% - 2*var(--size)) 0/calc(4*var(--size)) 100%,
+    radial-gradient(var(--R) at left 50% var(--d, top) calc(-1*var(--p)), #0000 99%, #000 101%) left 50% var(--d, top) var(--size)/calc(4*var(--size)) 100% repeat-x;
+
+  background: linear-gradient(90deg, #f1c40f, #ff9924);
+}
+
+
+
+
+
+
+
+
+
+/* .tv {
+      position: relative;
+      width: full;
+      height: full;
+      margin: 20px 0;
+      background: #3f9065;
+      border-radius: 50% / 10%;
+      color: white;
+      text-align: center;
+      text-indent: .1em;
+    }
+    .tv:before {
+      content: '';
+      position: absolute;
+      top: 10%;
+      bottom: 10%;
+      right: -5%;
+      left: -5%;
+      background: inherit;
+      border-radius: 5% / 50%;
+    } */
+
+/* Fade-in animation for alerts and notifications */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* ================================================
+   PRINT STYLES FOR RECEIPTS
+   ================================================ */
+@media print {
+
+  /* Hide everything except print content */
+  body * {
+    visibility: hidden;
+  }
+
+  .print-receipt,
+  .print-receipt * {
+    visibility: visible !important;
+  }
+
+  .print-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    max-width: 80mm;
+  }
+
+  /* Hide navigation, footer, etc. */
+  nav,
+  header,
+  footer,
+  .navbar,
+  .footer,
+  .sidebar,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Receipt-specific styles */
+  .receipt-container {
+    width: 80mm;
+    max-width: 80mm;
+    margin: 0 auto;
+    padding: 5mm;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #000;
+    background: #fff;
+  }
+
+  .receipt-header {
+    text-align: center;
+    border-bottom: 2px dashed #000;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+
+  .receipt-logo {
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .receipt-section {
+    margin: 8px 0;
+    padding: 8px 0;
+    border-bottom: 1px dashed #000;
+  }
+
+  .receipt-footer {
+    text-align: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px dashed #000;
+  }
+
+  /* Page settings */
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+}

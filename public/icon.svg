@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bowlGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2E7D32;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1B5E20;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="riceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFB74D;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F57C00;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD54F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFC107;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background Circle -->
+  <circle cx="256" cy="256" r="250" fill="#1B5E20"/>
+  
+  <!-- Arch -->
+  <path d="M90 280 Q90 90 256 90 Q422 90 422 280" 
+        fill="none" 
+        stroke="url(#goldGrad)" 
+        stroke-width="24" 
+        stroke-linecap="round"/>
+  
+  <!-- Fork -->
+  <g fill="url(#goldGrad)">
+    <rect x="95" y="200" width="8" height="120" rx="4"/>
+    <rect x="110" y="200" width="8" height="100" rx="4"/>
+    <rect x="125" y="200" width="8" height="120" rx="4"/>
+    <rect x="95" y="290" width="38" height="16" rx="4"/>
+    <rect x="107" y="300" width="14" height="80" rx="7"/>
+  </g>
+  
+  <!-- Spoon -->
+  <g fill="url(#goldGrad)">
+    <ellipse cx="400" cy="235" rx="30" ry="45"/>
+    <rect x="393" y="270" width="14" height="100" rx="7"/>
+  </g>
+  
+  <!-- Bowl -->
+  <ellipse cx="256" cy="330" rx="120" ry="30" fill="url(#bowlGrad)"/>
+  <path d="M136 330 Q136 420 256 420 Q376 420 376 330 Z" fill="url(#bowlGrad)"/>
+  <ellipse cx="256" cy="330" rx="110" ry="25" fill="#2E7D32"/>
+  
+  <!-- Rice Dome -->
+  <ellipse cx="256" cy="335" rx="100" ry="20" fill="url(#riceGrad)"/>
+  <path d="M156 335 Q156 230 256 220 Q356 230 356 335 Z" fill="url(#riceGrad)"/>
+  
+  <!-- Rice grain details -->
+  <g fill="#FFE082" opacity="0.7">
+    <ellipse cx="220" cy="270" rx="8" ry="20" transform="rotate(-20 220 270)"/>
+    <ellipse cx="256" cy="255" rx="8" ry="22" transform="rotate(5 256 255)"/>
+    <ellipse cx="290" cy="268" rx="8" ry="20" transform="rotate(25 290 268)"/>
+    <ellipse cx="200" cy="295" rx="7" ry="18" transform="rotate(-30 200 295)"/>
+    <ellipse cx="310" cy="290" rx="7" ry="18" transform="rotate(35 310 290)"/>
+    <ellipse cx="240" cy="295" rx="6" ry="16" transform="rotate(-10 240 295)"/>
+    <ellipse cx="275" cy="290" rx="6" ry="16" transform="rotate(15 275 290)"/>
+  </g>
+</svg>
+
