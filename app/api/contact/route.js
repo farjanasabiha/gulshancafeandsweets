@@ -1,18 +1,22 @@
-import { NextResponse } from 'next/server';
-import { writeFile, readFile, mkdir } from 'fs/promises';
-import { existsSync } from 'fs';
-import path from 'path';
-import nodemailer from 'nodemailer';
+import { NextResponse } from "next/server";
+import { writeFile, readFile, mkdir } from "fs/promises";
+import { existsSync } from "fs";
+import path from "path";
+import nodemailer from "nodemailer";
 
 // Database file path
-const DB_DIR = path.join(process.cwd(), 'data');
-const DB_FILE = path.join(DB_DIR, 'contact-messages.json');
+const DB_DIR = path.join(process.cwd(), "data");
+const DB_FILE = path.join(DB_DIR, "contact-messages.json");
+
+// Admin API URL
+const ADMIN_API_URL =
+  process.env.NEXT_PUBLIC_ADMIN_URL || "https://admin.gulshansweetsny.com";
 
 // CORS headers for cross-origin requests
 const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
 };
 
 // Ensure database directory exists
@@ -22,10 +26,10 @@ async function ensureDbExists() {
       await mkdir(DB_DIR, { recursive: true });
     }
     if (!existsSync(DB_FILE)) {
-      await writeFile(DB_FILE, JSON.stringify({ messages: [] }), 'utf-8');
+      await writeFile(DB_FILE, JSON.stringify({ messages: [] }), "utf-8");
     }
   } catch (error) {
-    console.error('Error ensuring database exists:', error);
+    console.error("Error ensuring database exists:", error);
   }
 }
 
@@ -33,10 +37,10 @@ async function ensureDbExists() {
 async function readMessages() {
   try {
     await ensureDbExists();
-    const data = await readFile(DB_FILE, 'utf-8');
+    const data = await readFile(DB_FILE, "utf-8");
     return JSON.parse(data).messages || [];
   } catch (error) {
-    console.error('Error reading messages:', error);
+    console.error("Error reading messages:", error);
     return [];
   }
 }
@@ -45,9 +49,9 @@ async function readMessages() {
 async function writeMessages(messages) {
   try {
     await ensureDbExists();
-    await writeFile(DB_FILE, JSON.stringify({ messages }, null, 2), 'utf-8');
+    await writeFile(DB_FILE, JSON.stringify({ messages }, null, 2), "utf-8");
   } catch (error) {
-    console.error('Error writing messages:', error);
+    console.error("Error writing messages:", error);
     throw error;
   }
 }
@@ -75,12 +79,12 @@ export async function OPTIONS(request) {
 function validateContactMessage(messageData) {
   const errors = [];
 
-  if (!messageData.name?.trim()) errors.push('Name is required');
-  if (!messageData.email?.trim()) errors.push('Email is required');
+  if (!messageData.name?.trim()) errors.push("Name is required");
+  if (!messageData.email?.trim()) errors.push("Email is required");
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(messageData.email)) {
-    errors.push('Valid email is required');
+    errors.push("Valid email is required");
   }
-  if (!messageData.message?.trim()) errors.push('Message is required');
+  if (!messageData.message?.trim()) errors.push("Message is required");
 
   return errors;
 }
@@ -100,13 +104,13 @@ function transformContactMessage(messageData) {
     service: messageData.service || null,
     subject: messageData.subject?.trim() || null,
     message: messageData.message.trim(),
-    status: 'UNREAD', // UNREAD, READ, REPLIED, ARCHIVED
-    priority: 'NORMAL', // LOW, NORMAL, HIGH, URGENT
+    status: "UNREAD", // UNREAD, READ, REPLIED, ARCHIVED
+    priority: "NORMAL", // LOW, NORMAL, HIGH, URGENT
     assignedTo: null,
     reply: null,
     tags: [],
     metadata: {
-      source: 'website',
+      source: "website",
       userAgent: messageData.userAgent || null,
       ipAddress: messageData.ipAddress || null,
     },
@@ -122,19 +126,22 @@ export async function POST(request) {
   try {
     const messageData = await request.json();
 
-    console.log('Received contact message:', JSON.stringify(messageData, null, 2));
+    console.log(
+      "Received contact message:",
+      JSON.stringify(messageData, null, 2),
+    );
 
     // Validate message data
     const validationErrors = validateContactMessage(messageData);
     if (validationErrors.length > 0) {
-      console.error('Validation errors:', validationErrors);
+      console.error("Validation errors:", validationErrors);
       return NextResponse.json(
         {
           success: false,
-          error: 'Validation failed',
+          error: "Validation failed",
           errors: validationErrors,
         },
-        { status: 400, headers: corsHeaders }
+        { status: 400, headers: corsHeaders },
       );
     }
 
@@ -146,37 +153,47 @@ export async function POST(request) {
       const messages = await readMessages();
       messages.push(transformedMessage);
       await writeMessages(messages);
-      console.log('Saved message to local database:', transformedMessage.messageNumber);
+      console.log(
+        "Saved message to local database:",
+        transformedMessage.messageNumber,
+      );
     } catch (dbError) {
-      console.error('Failed to save to local database:', dbError);
+      console.error("Failed to save to local database:", dbError);
     }
 
     // Send notification to Admin Dashboard
     try {
       await fetch(`${ADMIN_API_URL}/api/notifications`, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          type: 'CONTACT_MESSAGE',
-          title: 'New Contact Message',
-          message: `New message from ${transformedMessage.name}: ${transformedMessage.subject || 'No Subject'}`,
+          type: "CONTACT_MESSAGE",
+          title: "New Contact Message",
+          message: `New message from ${transformedMessage.name}: ${transformedMessage.subject || "No Subject"}`,
           data: {
             messageId: transformedMessage.id,
             name: transformedMessage.name,
             email: transformedMessage.email,
-            subject: transformedMessage.subject
-          }
+            subject: transformedMessage.subject,
+          },
         }),
       });
-      console.log('Notification sent to admin dashboard');
+      console.log("Notification sent to admin dashboard");
     } catch (notifyError) {
-      console.error('Failed to send notification to admin dashboard:', notifyError);
+      console.error(
+        "Failed to send notification to admin dashboard:",
+        notifyError,
+      );
     }
 
     // 2. Send Email Notification
-    if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
+    if (
+      process.env.SMTP_HOST &&
+      process.env.SMTP_USER &&
+      process.env.SMTP_PASS
+    ) {
       try {
         const transporter = nodemailer.createTransport({
           host: process.env.SMTP_HOST,
@@ -191,16 +208,16 @@ export async function POST(request) {
         const mailOptions = {
           from: process.env.MAIL_FROM || process.env.SMTP_USER,
           to: process.env.ADMIN_EMAIL || process.env.SMTP_USER,
-          subject: `New Contact Message: ${transformedMessage.subject || 'No Subject'}`,
+          subject: `New Contact Message: ${transformedMessage.subject || "No Subject"}`,
           html: `
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
               <h2 style="color: #ea580c;">New Contact Message</h2>
               <div style="background-color: #f9fafb; padding: 20px; border-radius: 8px;">
                 <p><strong>Name:</strong> ${transformedMessage.name}</p>
                 <p><strong>Email:</strong> ${transformedMessage.email}</p>
-                <p><strong>Phone:</strong> ${transformedMessage.phone || 'N/A'}</p>
-                <p><strong>Service:</strong> ${transformedMessage.service || 'N/A'}</p>
-                <p><strong>Subject:</strong> ${transformedMessage.subject || 'N/A'}</p>
+                <p><strong>Phone:</strong> ${transformedMessage.phone || "N/A"}</p>
+                <p><strong>Service:</strong> ${transformedMessage.service || "N/A"}</p>
+                <p><strong>Subject:</strong> ${transformedMessage.subject || "N/A"}</p>
                 <hr style="border: 1px solid #e5e7eb; margin: 15px 0;">
                 <p><strong>Message:</strong></p>
                 <p style="white-space: pre-wrap;">${transformedMessage.message}</p>
@@ -213,32 +230,32 @@ export async function POST(request) {
         };
 
         await transporter.sendMail(mailOptions);
-        console.log('Email notification sent successfully');
+        console.log("Email notification sent successfully");
       } catch (emailError) {
-        console.error('Failed to send email:', emailError);
+        console.error("Failed to send email:", emailError);
       }
     } else {
-      console.warn('SMTP not configured, skipping email notification');
+      console.warn("SMTP not configured, skipping email notification");
     }
 
     return NextResponse.json(
       {
         success: true,
         message: transformedMessage,
-        messageText: "Thank you for contacting us! We will get back to you soon.",
+        messageText:
+          "Thank you for contacting us! We will get back to you soon.",
       },
-      { status: 201, headers: corsHeaders }
+      { status: 201, headers: corsHeaders },
     );
-
   } catch (error) {
-    console.error('Error creating contact message:', error);
+    console.error("Error creating contact message:", error);
     return NextResponse.json(
       {
         success: false,
-        error: 'Internal server error',
+        error: "Internal server error",
         message: error.message,
       },
-      { status: 500, headers: corsHeaders }
+      { status: 500, headers: corsHeaders },
     );
   }
 }
@@ -249,47 +266,58 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url);
 
     // Parse query parameters
-    const status = searchParams.get('status');
-    const priority = searchParams.get('priority');
-    const service = searchParams.get('service');
-    const startDate = searchParams.get('startDate');
-    const endDate = searchParams.get('endDate');
-    const search = searchParams.get('search');
-    const page = parseInt(searchParams.get('page')) || 1;
-    const limit = parseInt(searchParams.get('limit')) || 50;
+    const status = searchParams.get("status");
+    const priority = searchParams.get("priority");
+    const service = searchParams.get("service");
+    const startDate = searchParams.get("startDate");
+    const endDate = searchParams.get("endDate");
+    const search = searchParams.get("search");
+    const page = parseInt(searchParams.get("page")) || 1;
+    const limit = parseInt(searchParams.get("limit")) || 50;
 
     // Read all messages
     let messages = await readMessages();
 
     // Apply filters
-    if (status && status !== 'all') {
-      messages = messages.filter(msg => msg.status.toLowerCase() === status.toLowerCase());
+    if (status && status !== "all") {
+      messages = messages.filter(
+        (msg) => msg.status.toLowerCase() === status.toLowerCase(),
+      );
     }
 
-    if (priority && priority !== 'all') {
-      messages = messages.filter(msg => msg.priority.toLowerCase() === priority.toLowerCase());
+    if (priority && priority !== "all") {
+      messages = messages.filter(
+        (msg) => msg.priority.toLowerCase() === priority.toLowerCase(),
+      );
     }
 
-    if (service && service !== 'all') {
-      messages = messages.filter(msg => msg.service?.toLowerCase() === service.toLowerCase());
+    if (service && service !== "all") {
+      messages = messages.filter(
+        (msg) => msg.service?.toLowerCase() === service.toLowerCase(),
+      );
     }
 
     if (startDate) {
-      messages = messages.filter(msg => new Date(msg.createdAt) >= new Date(startDate));
+      messages = messages.filter(
+        (msg) => new Date(msg.createdAt) >= new Date(startDate),
+      );
     }
 
     if (endDate) {
-      messages = messages.filter(msg => new Date(msg.createdAt) <= new Date(endDate));
+      messages = messages.filter(
+        (msg) => new Date(msg.createdAt) <= new Date(endDate),
+      );
     }
 
     if (search) {
       const searchLower = search.toLowerCase();
-      messages = messages.filter(msg =>
-        msg.messageNumber.toLowerCase().includes(searchLower) ||
-        msg.name.toLowerCase().includes(searchLower) ||
-        msg.email.toLowerCase().includes(searchLower) ||
-        msg.message.toLowerCase().includes(searchLower) ||
-        msg.phone?.includes(search)
+      messages = messages.filter(
+        (msg) =>
+          msg.messageNumber.toLowerCase().includes(searchLower) ||
+          msg.name.toLowerCase().includes(searchLower) ||
+          msg.email.toLowerCase().includes(searchLower) ||
+          msg.message.toLowerCase().includes(searchLower) ||
+          msg.phone?.includes(search),
       );
     }
 
@@ -299,11 +327,13 @@ export async function GET(request) {
     // Calculate statistics
     const stats = {
       totalMessages: messages.length,
-      unreadMessages: messages.filter(m => m.status === 'UNREAD').length,
-      readMessages: messages.filter(m => m.status === 'READ').length,
-      repliedMessages: messages.filter(m => m.status === 'REPLIED').length,
-      archivedMessages: messages.filter(m => m.status === 'ARCHIVED').length,
-      highPriorityMessages: messages.filter(m => m.priority === 'HIGH' || m.priority === 'URGENT').length,
+      unreadMessages: messages.filter((m) => m.status === "UNREAD").length,
+      readMessages: messages.filter((m) => m.status === "READ").length,
+      repliedMessages: messages.filter((m) => m.status === "REPLIED").length,
+      archivedMessages: messages.filter((m) => m.status === "ARCHIVED").length,
+      highPriorityMessages: messages.filter(
+        (m) => m.priority === "HIGH" || m.priority === "URGENT",
+      ).length,
     };
 
     // Pagination
@@ -313,28 +343,30 @@ export async function GET(request) {
     const endIndex = startIndex + limit;
     const paginatedMessages = messages.slice(startIndex, endIndex);
 
-    return NextResponse.json({
-      success: true,
-      messages: paginatedMessages,
-      stats: stats,
-      pagination: {
-        page,
-        limit,
-        total,
-        pages,
-        hasMore: endIndex < total,
+    return NextResponse.json(
+      {
+        success: true,
+        messages: paginatedMessages,
+        stats: stats,
+        pagination: {
+          page,
+          limit,
+          total,
+          pages,
+          hasMore: endIndex < total,
+        },
       },
-    }, { headers: corsHeaders });
-
+      { headers: corsHeaders },
+    );
   } catch (error) {
-    console.error('Error fetching contact messages:', error);
+    console.error("Error fetching contact messages:", error);
     return NextResponse.json(
       {
         success: false,
-        error: 'Internal server error',
+        error: "Internal server error",
         message: error.message,
       },
-      { status: 500, headers: corsHeaders }
+      { status: 500, headers: corsHeaders },
     );
   }
 }
@@ -348,8 +380,8 @@ export async function PUT(request) {
 
     if (!id) {
       return NextResponse.json(
-        { success: false, error: 'Message ID is required' },
-        { status: 400, headers: corsHeaders }
+        { success: false, error: "Message ID is required" },
+        { status: 400, headers: corsHeaders },
       );
     }
 
@@ -357,12 +389,12 @@ export async function PUT(request) {
     const messages = await readMessages();
 
     // Find message index
-    const messageIndex = messages.findIndex(msg => msg.id === id);
+    const messageIndex = messages.findIndex((msg) => msg.id === id);
 
     if (messageIndex === -1) {
       return NextResponse.json(
-        { success: false, error: 'Message not found' },
-        { status: 404, headers: corsHeaders }
+        { success: false, error: "Message not found" },
+        { status: 404, headers: corsHeaders },
       );
     }
 
@@ -375,10 +407,10 @@ export async function PUT(request) {
 
     if (status) {
       updatedMessage.status = status;
-      if (status === 'READ' && !updatedMessage.readAt) {
+      if (status === "READ" && !updatedMessage.readAt) {
         updatedMessage.readAt = now;
       }
-      if (status === 'REPLIED' && !updatedMessage.repliedAt) {
+      if (status === "REPLIED" && !updatedMessage.repliedAt) {
         updatedMessage.repliedAt = now;
       }
     }
@@ -386,37 +418,39 @@ export async function PUT(request) {
     if (priority) updatedMessage.priority = priority;
     if (assignedTo !== undefined) updatedMessage.assignedTo = assignedTo;
     if (notes) updatedMessage.notes = notes;
-    
+
     if (reply) {
       updatedMessage.reply = reply;
-      updatedMessage.status = 'REPLIED';
+      updatedMessage.status = "REPLIED";
       updatedMessage.repliedAt = now;
     }
 
     if (tags) updatedMessage.tags = tags;
 
     messages[messageIndex] = updatedMessage;
-    
+
     // Write back to database
     await writeMessages(messages);
 
-    return NextResponse.json({
-      success: true,
-      message: 'Message updated successfully',
-      data: updatedMessage,
-      // Keep legacy support for message field
-      messageText: 'Message updated successfully',
-    }, { headers: corsHeaders });
-
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Message updated successfully",
+        data: updatedMessage,
+        // Keep legacy support for message field
+        messageText: "Message updated successfully",
+      },
+      { headers: corsHeaders },
+    );
   } catch (error) {
-    console.error('Error updating contact message:', error);
+    console.error("Error updating contact message:", error);
     return NextResponse.json(
       {
         success: false,
-        error: 'Internal server error',
+        error: "Internal server error",
         message: error.message,
       },
-      { status: 500, headers: corsHeaders }
+      { status: 500, headers: corsHeaders },
     );
   }
 }
@@ -425,46 +459,48 @@ export async function PUT(request) {
 export async function DELETE(request) {
   try {
     const { searchParams } = new URL(request.url);
-    const id = searchParams.get('id');
+    const id = searchParams.get("id");
 
     if (!id) {
       return NextResponse.json(
-        { success: false, error: 'Message ID is required' },
-        { status: 400, headers: corsHeaders }
+        { success: false, error: "Message ID is required" },
+        { status: 400, headers: corsHeaders },
       );
     }
 
     // Read existing messages
     const messages = await readMessages();
     const initialLength = messages.length;
-    
+
     // Filter out the message to delete
-    const filteredMessages = messages.filter(msg => msg.id !== id);
+    const filteredMessages = messages.filter((msg) => msg.id !== id);
 
     if (filteredMessages.length === messages.length) {
       return NextResponse.json(
-        { success: false, error: 'Message not found' },
-        { status: 404, headers: corsHeaders }
+        { success: false, error: "Message not found" },
+        { status: 404, headers: corsHeaders },
       );
     }
 
     // Write back to database
     await writeMessages(filteredMessages);
 
-    return NextResponse.json({
-      success: true,
-      message: 'Message deleted successfully',
-    }, { headers: corsHeaders });
-
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Message deleted successfully",
+      },
+      { headers: corsHeaders },
+    );
   } catch (error) {
-    console.error('Error deleting contact message:', error);
+    console.error("Error deleting contact message:", error);
     return NextResponse.json(
       {
         success: false,
-        error: 'Internal server error',
+        error: "Internal server error",
         message: error.message,
       },
-      { status: 500, headers: corsHeaders }
+      { status: 500, headers: corsHeaders },
     );
   }
 }

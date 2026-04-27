@@ -11,11 +11,16 @@ const nextConfig = {
         protocol: "https",
         hostname: "res.cloudinary.com",
       },
+      {
+        protocol: "https",
+        hostname: "admin.gulshansweetsny.com",
+      },
     ],
     // Optimize images for production
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     formats: ["image/avif", "image/webp"],
+    unoptimized: false,
   },
 
   // Production performance optimizations
@@ -35,7 +40,9 @@ const nextConfig = {
 
   // Security and CORS headers
   async headers() {
-    const dashboardUrl = process.env.NEXT_PUBLIC_DASHBOARD_URL || "https://admin.gulshansweetsny.com";
+    const dashboardUrl =
+      process.env.NEXT_PUBLIC_DASHBOARD_URL ||
+      "https://admin.gulshansweetsny.com";
 
     return [
       {
@@ -84,6 +91,9 @@ const nextConfig = {
       },
     ];
   },
+
+  // Output configuration for Vercel deployment
+  output: "standalone",
 };
 
 export default nextConfig;
